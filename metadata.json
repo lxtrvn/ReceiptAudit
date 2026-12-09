@@ -1,0 +1,6 @@
+{
+  "name": "PriceWatch",
+  "description": "Mobile-first crowdsourced grocery receipt OCR ledger and digital shelf-tag mismatch tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
