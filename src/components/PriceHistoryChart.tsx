@@ -129,19 +129,26 @@ export function PriceHistoryChart({
 
   const inspected = activeIdx !== null ? coords[activeIdx] : coords[coords.length - 1];
 
+  const areaPath =
+    coords.length >= 2
+      ? `M ${coords[0].x},${H - padB} ` +
+        coords.map((c) => `L ${c.x},${c.y}`).join(' ') +
+        ` L ${coords[coords.length - 1].x},${H - padB} Z`
+      : '';
+
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5">
+    <section className="rounded-2xl border border-teal-950/12 bg-white p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <TrendingUp className="h-4 w-4 text-slate-900" aria-hidden="true" />
-          <h3 className="text-base font-bold text-slate-900">
+          <TrendingUp className="h-4 w-4 text-teal-700" aria-hidden="true" />
+          <h3 className="text-base font-bold text-teal-950">
             Item &amp; Store Price-History Chart
           </h3>
         </div>
         {points.length >= 2 && (
           <span
             className={`font-mono text-xs font-bold tabular-nums ${
-              surgePct > 0 ? 'text-red-700' : 'text-emerald-700'
+              surgePct > 0 ? 'text-rose-700' : 'text-teal-700'
             }`}
           >
             {surgePct > 0 ? '+' : ''}
@@ -162,7 +169,7 @@ export function PriceHistoryChart({
               onSelectStoreFilter('ALL');
               setActiveIdx(null);
             }}
-            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-slate-900 focus:outline-none"
+            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-[#f9fbfa] px-3 py-2 text-xs font-semibold text-slate-900 focus:border-teal-700 focus:bg-white focus:outline-none"
           >
             {allItemKeys.map((k) => (
               <option key={k} value={k}>
@@ -182,7 +189,7 @@ export function PriceHistoryChart({
               onSelectStoreFilter(e.target.value);
               setActiveIdx(null);
             }}
-            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-slate-900 focus:outline-none"
+            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-[#f9fbfa] px-3 py-2 text-xs font-semibold text-slate-900 focus:border-teal-700 focus:bg-white focus:outline-none"
           >
             <option value="ALL">All Stores ({storeOptions.length})</option>
             {storeOptions.map((st) => (
@@ -196,8 +203,15 @@ export function PriceHistoryChart({
 
       {points.length > 0 ? (
         <>
-          <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <div className="overflow-hidden rounded-xl border border-teal-950/10 bg-[#f5faf8] p-3">
             <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full select-none">
+              <defs>
+                <linearGradient id="priceAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#0d7a5f" stopOpacity="0.22" />
+                  <stop offset="100%" stopColor="#0d7a5f" stopOpacity="0.01" />
+                </linearGradient>
+              </defs>
+
               {[0, 0.5, 1].map((t) => {
                 const y = padT + t * (H - padT - padB);
                 const val = maxPrice - t * priceSpan;
@@ -223,11 +237,15 @@ export function PriceHistoryChart({
                 );
               })}
 
+              {areaPath && <path d={areaPath} fill="url(#priceAreaGrad)" />}
+
               {coords.length >= 2 && (
                 <polyline
                   fill="none"
-                  stroke="#0f172a"
+                  stroke="#0d7a5f"
                   strokeWidth="3"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
                   points={polyline}
                 />
               )}
@@ -264,7 +282,7 @@ export function PriceHistoryChart({
                     cx={c.x}
                     cy={c.y}
                     r={activeIdx === idx ? 7.5 : 5.5}
-                    fill={c.shelfMismatch ? '#dc2626' : '#0f172a'}
+                    fill={c.shelfMismatch ? '#dc2626' : '#0f2420'}
                     stroke="#ffffff"
                     strokeWidth="2"
                   />
@@ -285,7 +303,7 @@ export function PriceHistoryChart({
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700">
-            <div className="flex flex-wrap items-center gap-3 font-mono font-semibold tabular-nums">
+            <div className="flex flex-wrap items-center gap-3 font-mono font-semibold tabular-nums text-teal-950">
               <span>{points.length} logs</span>
               <span aria-hidden="true">·</span>
               <span>Avg ${avgPrice.toFixed(2)}</span>
@@ -297,10 +315,10 @@ export function PriceHistoryChart({
               <div className="font-mono text-xs text-slate-800">
                 <span>
                   {inspected.storeChain} ({inspected.cityState}):{' '}
-                  <strong>${inspected.chargedPrice.toFixed(2)}</strong>
+                  <strong className="text-teal-950">${inspected.chargedPrice.toFixed(2)}</strong>
                 </span>
                 {inspected.shelfPrice !== undefined && (
-                  <span className="font-semibold text-red-700">
+                  <span className="font-semibold text-rose-700">
                     {' '}
                     vs shelf ${inspected.shelfPrice.toFixed(2)}
                   </span>

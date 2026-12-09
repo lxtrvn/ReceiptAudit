@@ -56,7 +56,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-950">
+    <div className="min-h-screen bg-[#f4f7f6] text-[#0f2420] selection:bg-teal-100 selection:text-teal-950">
       {/* Top Optional Supabase Configuration Panel */}
       <SupabaseConfigBar
         config={supabaseConfig}
@@ -65,11 +65,11 @@ export default function App() {
       />
 
       {/* Compact Sticky Top Bar — Single-Page Anchor Navigation */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-teal-950/10 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-2.5">
           <a
             href="#capture"
-            className="text-lg font-extrabold tracking-tight text-slate-950 whitespace-nowrap shrink-0"
+            className="text-lg font-extrabold tracking-tight text-teal-950 whitespace-nowrap shrink-0"
           >
             PriceWatch
           </a>
@@ -80,13 +80,13 @@ export default function App() {
           >
             <a
               href="#capture"
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-slate-950 hover:underline underline-offset-4"
+              className="whitespace-nowrap shrink-0 transition-colors hover:text-teal-800 hover:underline underline-offset-4"
             >
               Log Receipt
             </a>
             <a
               href="#ledger"
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-slate-950 hover:underline underline-offset-4"
+              className="whitespace-nowrap shrink-0 transition-colors hover:text-teal-800 hover:underline underline-offset-4"
             >
               Price Feed ({submissions.length})
             </a>
@@ -96,7 +96,7 @@ export default function App() {
             type="button"
             onClick={() => exportSubmissionsAsCsv(submissions)}
             disabled={submissions.length === 0}
-            className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white whitespace-nowrap transition-colors hover:bg-slate-800 disabled:opacity-40"
+            className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-1.5 text-xs font-bold text-white whitespace-nowrap transition-colors hover:bg-teal-800 disabled:opacity-40"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Export CSV</span>
@@ -105,15 +105,18 @@ export default function App() {
       </header>
 
       {/* Single-Page Continuous Flow */}
-      <main className="mx-auto max-w-6xl space-y-10 px-4 py-6 sm:py-8">
+      <main className="mx-auto max-w-6xl space-y-12 px-4 py-6 sm:py-8">
         {/* Section 1: Receipt / Shelf-Tag Capture, Privacy Crop, OCR & Verification */}
         <section id="capture" className="scroll-mt-20 space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <h1 className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
+              <p className="text-xs font-bold tracking-wide text-teal-700">
+                01 · Receipt &amp; Shelf-Tag Capture
+              </p>
+              <h1 className="mt-0.5 text-xl font-extrabold tracking-tight text-teal-950 sm:text-2xl">
                 Log Grocery Receipt or Digital Shelf Tag
               </h1>
-              <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
+              <p className="mt-1 text-xs text-slate-600 sm:text-sm">
                 Preprocess thermal receipts locally, redact payment details, run in-browser OCR, and flag shelf-tag mismatches.
               </p>
             </div>
@@ -125,15 +128,18 @@ export default function App() {
           />
         </section>
 
-        <hr className="border-slate-200" />
+        <hr className="border-teal-950/10" />
 
         {/* Section 2: Public Price Feed, Price-History Chart & Dataset Export */}
         <section id="ledger" className="scroll-mt-20 space-y-4">
           <div>
-            <h2 className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
+            <p className="text-xs font-bold tracking-wide text-teal-700">
+              02 · Crowdsourced Transparency Ledger
+            </p>
+            <h2 className="mt-0.5 text-xl font-extrabold tracking-tight text-teal-950 sm:text-2xl">
               Public Price Feed &amp; Surge Tracker
             </h2>
-            <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
+            <p className="mt-1 text-xs text-slate-600 sm:text-sm">
               Search submitted grocery prices, track item surges across stores, and generate shareable 1080×1350 PNG Expose Cards.
             </p>
           </div>

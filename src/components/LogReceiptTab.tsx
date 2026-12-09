@@ -255,24 +255,24 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
       {/* Left Column: Capture, Canvas Preprocessing & Privacy Crop */}
-      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5">
+      <section className="space-y-4 rounded-2xl border border-teal-950/12 bg-white p-5 lg:col-span-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-slate-900">
-              01. Capture Receipt or Shelf Tag
+            <h2 className="text-base font-bold text-teal-950">
+              Capture &amp; Preprocess
             </h2>
             <p className="text-xs text-slate-600">
               All image preprocessing and OCR run locally inside your browser.
             </p>
           </div>
-          <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-1 text-xs font-semibold">
+          <div className="inline-flex rounded-lg border border-teal-900/15 bg-[#eef5f3] p-1 text-xs font-semibold">
             <button
               type="button"
               onClick={() => handleCaptureTypeChange('receipt')}
               className={`min-h-[34px] rounded-md px-3 py-1 whitespace-nowrap transition-colors ${
                 captureType === 'receipt'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-teal-700 text-white shadow-xs'
+                  : 'text-slate-700 hover:text-teal-950'
               }`}
             >
               Receipt
@@ -282,8 +282,8 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
               onClick={() => handleCaptureTypeChange('esl')}
               className={`min-h-[34px] rounded-md px-3 py-1 whitespace-nowrap transition-colors ${
                 captureType === 'esl'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-teal-700 text-white shadow-xs'
+                  : 'text-slate-700 hover:text-teal-950'
               }`}
             >
               Shelf Tag (ESL)
@@ -292,8 +292,8 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
         </div>
 
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-          <label className="flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-400 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-900 hover:bg-slate-100">
-            <Camera className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <label className="flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-teal-700/40 bg-[#f2f8f6] px-4 py-3 text-sm font-semibold text-teal-950 transition-colors hover:border-teal-700 hover:bg-teal-50">
+            <Camera className="h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" />
             <span className="whitespace-nowrap">Take Photo</span>
             <input
               type="file"
@@ -304,8 +304,8 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
             />
           </label>
 
-          <label className="flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-400 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-900 hover:bg-slate-100">
-            <FileImage className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <label className="flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-teal-700/40 bg-[#f2f8f6] px-4 py-3 text-sm font-semibold text-teal-950 transition-colors hover:border-teal-700 hover:bg-teal-50">
+            <FileImage className="h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" />
             <span className="whitespace-nowrap">Upload Image</span>
             <input
               type="file"
@@ -319,15 +319,15 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
         <button
           type="button"
           onClick={handleLoadSample}
-          className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
+          className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-teal-900/15 bg-white px-4 py-2 text-xs font-semibold text-teal-900 transition-colors hover:bg-[#f2f8f6]"
         >
-          <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+          <FileText className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
           <span>Load Synthetic Sample Receipt to Test OCR &amp; Privacy Crop</span>
         </button>
 
         {processedCanvas && (
-          <div className="space-y-4 border-t border-slate-200 pt-4">
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+          <div className="space-y-4 border-t border-teal-950/10 pt-4">
+            <div className="space-y-3 rounded-xl border border-teal-900/10 bg-[#f4f8f7] p-3 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
                   <button
@@ -335,7 +335,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                     onClick={() => setPreprocessMode('adaptive')}
                     className={`min-h-[36px] rounded-md px-3 py-1 font-semibold whitespace-nowrap ${
                       preprocessMode === 'adaptive'
-                        ? 'bg-slate-900 text-white'
+                        ? 'bg-teal-800 text-white'
                         : 'border border-slate-300 bg-white text-slate-700'
                     }`}
                   >
@@ -346,7 +346,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                     onClick={() => setPreprocessMode('grayscale')}
                     className={`min-h-[36px] rounded-md px-3 py-1 font-semibold whitespace-nowrap ${
                       preprocessMode === 'grayscale'
-                        ? 'bg-slate-900 text-white'
+                        ? 'bg-teal-800 text-white'
                         : 'border border-slate-300 bg-white text-slate-700'
                     }`}
                   >
@@ -390,13 +390,13 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                     max={28}
                     value={Math.round(sensitivity * 100)}
                     onChange={(e) => setSensitivity(Number(e.target.value) / 100)}
-                    className="w-40 accent-slate-900"
+                    className="w-40 accent-teal-700"
                   />
                 </label>
               )}
 
               {showTuning && (
-                <div className="space-y-3 border-t border-slate-200 pt-3">
+                <div className="space-y-3 border-t border-teal-950/10 pt-3">
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-medium text-slate-700">
                       Deskew Tilt ({deskewDeg > 0 ? `+${deskewDeg}` : deskewDeg}°)
@@ -410,7 +410,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                         value={deskewDeg}
                         onChange={(e) => setDeskewDeg(Number(e.target.value))}
                         aria-label="Fine deskew tilt angle"
-                        className="w-32 accent-slate-900"
+                        className="w-32 accent-teal-700"
                       />
                       {deskewDeg !== 0 && (
                         <button
@@ -430,7 +430,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                         type="checkbox"
                         checked={sharpenText}
                         onChange={(e) => setSharpenText(e.target.checked)}
-                        className="h-4 w-4 accent-slate-900"
+                        className="h-4 w-4 accent-teal-700"
                       />
                       <span>Sharpen Dot-Matrix Text</span>
                     </label>
@@ -440,7 +440,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                         type="checkbox"
                         checked={upscaleSmall}
                         onChange={(e) => setUpscaleSmall(e.target.checked)}
-                        className="h-4 w-4 accent-slate-900"
+                        className="h-4 w-4 accent-teal-700"
                       />
                       <span>Upscale Small Captures</span>
                     </label>
@@ -455,7 +455,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                             whitelistEnabled: e.target.checked,
                           }))
                         }
-                        className="h-4 w-4 accent-slate-900"
+                        className="h-4 w-4 accent-teal-700"
                       />
                       <span>Receipt ASCII Whitelist</span>
                     </label>
@@ -470,7 +470,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                             preserveSpaces: e.target.checked,
                           }))
                         }
-                        className="h-4 w-4 accent-slate-900"
+                        className="h-4 w-4 accent-teal-700"
                       />
                       <span>Preserve Column Spaces</span>
                     </label>
@@ -530,23 +530,23 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
               type="button"
               onClick={handleRunOcr}
               disabled={ocrRunning}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-slate-800 disabled:opacity-50"
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-teal-900 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-teal-950 disabled:opacity-50"
             >
               <ScanText className="h-4 w-4" aria-hidden="true" />
               <span>{ocrRunning ? 'Running In-Browser OCR…' : 'Run OCR on Cropped Image'}</span>
             </button>
 
             {ocrRunning && ocrProgress && (
-              <div className="space-y-1.5 rounded-lg border border-slate-200 bg-slate-50 p-3">
-                <div className="flex justify-between text-xs font-semibold text-slate-700">
+              <div className="space-y-1.5 rounded-lg border border-teal-900/15 bg-[#f4f8f7] p-3">
+                <div className="flex justify-between text-xs font-semibold text-teal-950">
                   <span className="capitalize">{ocrProgress.status}</span>
                   <span className="font-mono tabular-nums">
                     {Math.round(ocrProgress.progress * 100)}%
                   </span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-teal-950/15">
                   <div
-                    className="h-full bg-slate-900 transition-all duration-150"
+                    className="h-full bg-teal-600 transition-all duration-150"
                     style={{ width: `${Math.round(ocrProgress.progress * 100)}%` }}
                   />
                 </div>
@@ -554,7 +554,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
             )}
 
             {ocrError && (
-              <div className="rounded-lg border border-red-300 bg-red-50 p-3 text-xs font-semibold text-red-800">
+              <div className="rounded-lg border border-rose-300 bg-rose-50 p-3 text-xs font-semibold text-rose-800">
                 {ocrError}
               </div>
             )}
@@ -563,20 +563,20 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   {ocrConfidence !== null && (
-                    <span className="font-mono font-semibold text-slate-700 tabular-nums">
+                    <span className="font-mono font-semibold text-teal-900 tabular-nums">
                       OCR confidence {ocrConfidence}% · {items.length} item{items.length === 1 ? '' : 's'} detected
                     </span>
                   )}
                   <button
                     type="button"
                     onClick={() => setShowRawOcr((v) => !v)}
-                    className="font-semibold text-slate-700 underline underline-offset-2 hover:text-slate-950"
+                    className="font-semibold text-teal-800 underline underline-offset-2 hover:text-teal-950"
                   >
                     {showRawOcr ? 'Hide Raw OCR Text' : 'Inspect Raw OCR Text'}
                   </button>
                 </div>
                 {showRawOcr && (
-                  <pre className="max-h-48 overflow-auto rounded-lg border border-slate-200 bg-slate-950 p-3 font-mono text-xs text-slate-100">
+                  <pre className="max-h-48 overflow-auto rounded-lg border border-teal-950/15 bg-[#0b1b18] p-3 font-mono text-xs text-teal-50">
                     {rawOcrText}
                   </pre>
                 )}
@@ -590,14 +590,14 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
       <div className="space-y-4 lg:col-span-7">
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5"
+          className="space-y-4 rounded-2xl border border-teal-950/12 bg-white p-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-slate-900">
-              02. Verify Store &amp; Line Items
+            <h2 className="text-base font-bold text-teal-950">
+              Verify Store &amp; Line Items
             </h2>
             {mismatchCount > 0 && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-red-700">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700">
                 <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                 <span>
                   {mismatchCount} Shelf Mismatch{mismatchCount > 1 ? 'es' : ''} Flagged
@@ -617,7 +617,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                 value={storeChain}
                 onChange={(e) => setStoreChain(e.target.value)}
                 placeholder="e.g. Kroger, Walmart, Target"
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:border-slate-900 focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-[#f9fbfa] px-3 py-2 text-sm font-semibold text-slate-900 focus:border-teal-700 focus:bg-white focus:outline-none"
               />
             </label>
 
@@ -630,7 +630,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                 value={cityState}
                 onChange={(e) => setCityState(e.target.value)}
                 placeholder="e.g. Denver, CO"
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:border-slate-900 focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-[#f9fbfa] px-3 py-2 text-sm font-semibold text-slate-900 focus:border-teal-700 focus:bg-white focus:outline-none"
               />
             </label>
 
@@ -645,22 +645,22 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                 type="datetime-local"
                 value={purchasedAt}
                 onChange={(e) => setPurchasedAt(e.target.value)}
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs font-semibold text-slate-900 focus:border-slate-900 focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-[#f9fbfa] px-3 py-2 font-mono text-xs font-semibold text-slate-900 focus:border-teal-700 focus:bg-white focus:outline-none"
               />
             </label>
           </div>
 
-          <div className="space-y-3 border-t border-slate-200 pt-4">
+          <div className="space-y-3 border-t border-teal-950/10 pt-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-800">
+              <span className="text-xs font-bold text-teal-950">
                 Line Items ({items.length})
               </span>
               <button
                 type="button"
                 onClick={addRow}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-900 whitespace-nowrap hover:bg-slate-50"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-teal-900/20 bg-white px-3.5 py-2 text-xs font-bold text-teal-900 whitespace-nowrap hover:bg-[#f2f8f6]"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-3.5 w-3.5 text-teal-700" />
                 <span>Add Row</span>
               </button>
             </div>
@@ -677,8 +677,8 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                     key={item.id}
                     className={`rounded-xl border p-3.5 transition-colors ${
                       item.shelfMismatch
-                        ? 'border-red-400 bg-red-50/50'
-                        : 'border-slate-200 bg-slate-50'
+                        ? 'border-rose-300 bg-rose-50/55'
+                        : 'border-teal-950/10 bg-[#f6f9f8]'
                     }`}
                   >
                     <div className="grid gap-2.5 sm:grid-cols-12 sm:items-end">
@@ -691,7 +691,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                           value={item.name}
                           onChange={(e) => updateItem(item.id, { name: e.target.value })}
                           placeholder="e.g. ORGANIC MILK 1 GAL"
-                          className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:border-slate-900 focus:outline-none"
+                          className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:border-teal-700 focus:outline-none"
                         />
                       </div>
 
@@ -705,7 +705,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                           value={item.upc ?? ''}
                           onChange={(e) => updateItem(item.id, { upc: e.target.value })}
                           placeholder="001111041660"
-                          className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
+                          className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 focus:border-teal-700 focus:outline-none"
                         />
                       </div>
 
@@ -725,7 +725,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                               })
                             }
                             placeholder="0.00"
-                            className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm font-bold text-slate-900 tabular-nums focus:border-slate-900 focus:outline-none"
+                            className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm font-bold text-slate-900 tabular-nums focus:border-teal-700 focus:outline-none"
                           />
                         </div>
 
@@ -735,7 +735,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                           disabled={items.length <= 1}
                           title="Delete row"
                           aria-label={`Delete item row ${idx + 1}`}
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-slate-600 hover:border-red-400 hover:text-red-700 disabled:opacity-35"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-slate-600 hover:border-rose-400 hover:text-rose-700 disabled:opacity-35"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -753,14 +753,14 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                               shelfPrice: e.target.checked ? item.shelfPrice ?? 0 : undefined,
                             })
                           }
-                          className="h-4 w-4 accent-red-600"
+                          className="h-4 w-4 accent-rose-600"
                         />
                         <span>Shelf Tag Mismatch?</span>
                       </label>
 
                       {item.shelfMismatch && (
                         <div className="flex flex-wrap items-center gap-2">
-                          <label className="flex items-center gap-2 text-xs font-semibold text-red-900">
+                          <label className="flex items-center gap-2 text-xs font-semibold text-rose-900">
                             <span>Shelf Tag Price ($)</span>
                             <input
                               type="number"
@@ -773,14 +773,14 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                                 })
                               }
                               placeholder="0.00"
-                              className="min-h-[40px] w-24 rounded-lg border border-red-300 bg-white px-2.5 py-1.5 font-mono text-sm font-bold text-slate-900 tabular-nums focus:border-red-700 focus:outline-none"
+                              className="min-h-[40px] w-24 rounded-lg border border-rose-300 bg-white px-2.5 py-1.5 font-mono text-sm font-bold text-slate-900 tabular-nums focus:border-rose-700 focus:outline-none"
                             />
                           </label>
 
                           {item.shelfPrice !== undefined && item.shelfPrice > 0 && (
                             <span
                               className={`font-mono text-xs font-bold tabular-nums ${
-                                overcharge > 0 ? 'text-red-700' : 'text-emerald-700'
+                                overcharge > 0 ? 'text-rose-700' : 'text-teal-700'
                               }`}
                             >
                               {overcharge > 0 ? '+' : ''}${overcharge.toFixed(2)} diff
@@ -796,7 +796,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
           </div>
 
           {formMessage && (
-            <p className="rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-slate-900">
+            <p className="rounded-lg border border-teal-200 bg-[#f2f8f6] px-3.5 py-2.5 text-xs font-semibold text-teal-950">
               {formMessage}
             </p>
           )}
@@ -804,7 +804,7 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
           <button
             type="submit"
             disabled={submitting}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-800 disabled:opacity-50"
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-teal-800 disabled:opacity-50"
           >
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             <span>{submitting ? 'Submitting…' : 'Submit to PriceWatch Ledger'}</span>
@@ -812,8 +812,8 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
         </form>
 
         {lastSubmitted && (
-          <section className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
-            <h3 className="text-sm font-bold text-slate-900">
+          <section className="rounded-2xl border border-amber-300 bg-amber-50/85 p-5">
+            <h3 className="text-sm font-bold text-slate-950">
               Generate Shareable Expose Card PNG (1080×1350)
             </h3>
             <p className="mt-1 text-xs text-slate-700">
@@ -827,8 +827,8 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
                   onClick={() => onOpenExposeCard({ submission: lastSubmitted, item })}
                   className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-colors ${
                     item.shelfMismatch
-                      ? 'border-red-700 bg-red-600 text-white hover:bg-red-700'
-                      : 'border-slate-300 bg-white text-slate-900 hover:bg-slate-100'
+                      ? 'border-rose-700 bg-rose-600 text-white hover:bg-rose-700'
+                      : 'border-teal-900/20 bg-white text-teal-950 hover:bg-teal-50'
                   }`}
                 >
                   <Share className="h-3.5 w-3.5 shrink-0" />

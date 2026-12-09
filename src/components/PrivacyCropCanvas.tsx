@@ -81,10 +81,10 @@ export function PrivacyCropCanvas({
   const redactedPercent = 100 - keptPercent;
 
   return (
-    <div className="space-y-3 rounded-xl border border-slate-300 bg-slate-50 p-4">
+    <div className="space-y-3 rounded-xl border border-teal-900/15 bg-[#f4f8f7] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-          <ShieldAlert className="h-4 w-4 text-red-600" aria-hidden="true" />
+        <div className="flex items-center gap-2 text-sm font-bold text-teal-950">
+          <ShieldAlert className="h-4 w-4 text-rose-600" aria-hidden="true" />
           <span>Privacy Crop Slider</span>
         </div>
         <span className="font-mono text-xs font-semibold text-slate-700 tabular-nums">
@@ -94,10 +94,10 @@ export function PrivacyCropCanvas({
 
       <p className="text-xs leading-relaxed text-slate-600">
         Drag the red cutoff line upward on the image or slide below to crop out payment card digits,
-        loyalty IDs, and cashier details below the <strong className="text-slate-900">Total</strong> line.
+        loyalty IDs, and cashier details below the <strong className="text-teal-950">Total</strong> line.
       </p>
 
-      <div className="rounded-lg border border-slate-200 bg-white px-3 py-2.5">
+      <div className="rounded-lg border border-teal-950/10 bg-white px-3 py-2.5">
         <div className="mb-1.5 flex justify-between text-xs font-medium text-slate-600">
           <span>Crop higher (15%)</span>
           <span>Full image (100%)</span>
@@ -110,11 +110,11 @@ export function PrivacyCropCanvas({
           value={keptPercent}
           onChange={(e) => onCropRatioChange(Number(e.target.value) / 100)}
           aria-label="Privacy bottom crop cutoff percentage"
-          className="h-3 w-full cursor-pointer accent-red-600"
+          className="h-3 w-full cursor-pointer accent-rose-600"
         />
       </div>
 
-      <div className="relative max-h-[520px] overflow-auto rounded-lg border border-slate-300 bg-slate-200">
+      <div className="relative max-h-[520px] overflow-auto rounded-lg border border-teal-900/15 bg-slate-200">
         <canvas
           ref={displayCanvasRef}
           onPointerDown={(e) => {

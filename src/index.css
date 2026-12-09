@@ -3,8 +3,8 @@
 @layer base {
   body {
     font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #f4f7f6;
+    color: #0f2420;
     -webkit-font-smoothing: antialiased;
   }
 
