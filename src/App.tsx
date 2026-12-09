@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Receipt, BarChart3 } from 'lucide-react';
+import { Download } from 'lucide-react';
 import {
   clearLocalSubmissions,
   fetchSubmissions,
@@ -8,16 +8,14 @@ import {
   saveSubmission,
   saveSupabaseConfig,
 } from './lib/storage';
+import { exportSubmissionsAsCsv } from './lib/exportData';
 import type { ExposeCardPayload, ReceiptSubmission, SupabaseConfig } from './types';
 import { SupabaseConfigBar } from './components/SupabaseConfigBar';
 import { LogReceiptTab } from './components/LogReceiptTab';
 import { PriceFeedTab } from './components/PriceFeedTab';
 import { ExposeCardModal } from './components/ExposeCardModal';
 
-type ActiveTab = 'log' | 'feed';
-
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('log');
   const [supabaseConfig, setSupabaseConfig] = useState<SupabaseConfig>(() =>
     loadSupabaseConfig()
   );
@@ -66,61 +64,87 @@ export default function App() {
         remoteError={remoteError}
       />
 
-      {/* Compact Sticky Navigation Header (stays well below 15% mobile viewport height) */}
+      {/* Compact Sticky Top Bar — Single-Page Anchor Navigation */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-2.5">
-          <span className="text-lg font-extrabold tracking-tight text-slate-950 whitespace-nowrap shrink-0">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-2.5">
+          <a
+            href="#capture"
+            className="text-lg font-extrabold tracking-tight text-slate-950 whitespace-nowrap shrink-0"
+          >
             PriceWatch
-          </span>
+          </a>
 
           <nav
-            className="flex items-center gap-1 rounded-xl bg-slate-100 p-1"
-            aria-label="Primary sections"
+            className="flex items-center gap-5 text-xs font-semibold text-slate-600 sm:text-sm"
+            aria-label="Page sections"
           >
-            <button
-              type="button"
-              onClick={() => setActiveTab('log')}
-              className={`inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-bold whitespace-nowrap shrink-0 transition-colors ${
-                activeTab === 'log'
-                  ? 'bg-white text-slate-950 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-950'
-              }`}
+            <a
+              href="#capture"
+              className="whitespace-nowrap shrink-0 transition-colors hover:text-slate-950 hover:underline underline-offset-4"
             >
-              <Receipt className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Log Receipt / Shelf Tag</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('feed')}
-              className={`inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-bold whitespace-nowrap shrink-0 transition-colors ${
-                activeTab === 'feed'
-                  ? 'bg-white text-slate-950 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-950'
-              }`}
+              Log Receipt
+            </a>
+            <a
+              href="#ledger"
+              className="whitespace-nowrap shrink-0 transition-colors hover:text-slate-950 hover:underline underline-offset-4"
             >
-              <BarChart3 className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Public Price Feed ({submissions.length})</span>
-            </button>
+              Price Feed ({submissions.length})
+            </a>
           </nav>
+
+          <button
+            type="button"
+            onClick={() => exportSubmissionsAsCsv(submissions)}
+            disabled={submissions.length === 0}
+            className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white whitespace-nowrap transition-colors hover:bg-slate-800 disabled:opacity-40"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Export CSV</span>
+          </button>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="mx-auto max-w-6xl px-4 py-6">
-        {activeTab === 'log' ? (
+      {/* Single-Page Continuous Flow */}
+      <main className="mx-auto max-w-6xl space-y-10 px-4 py-6 sm:py-8">
+        {/* Section 1: Receipt / Shelf-Tag Capture, Privacy Crop, OCR & Verification */}
+        <section id="capture" className="scroll-mt-20 space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h1 className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
+                Log Grocery Receipt or Digital Shelf Tag
+              </h1>
+              <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
+                Preprocess thermal receipts locally, redact payment details, run in-browser OCR, and flag shelf-tag mismatches.
+              </p>
+            </div>
+          </div>
+
           <LogReceiptTab
             onSubmitReceipt={handleSubmitReceipt}
             onOpenExposeCard={setExposePayload}
           />
-        ) : (
+        </section>
+
+        <hr className="border-slate-200" />
+
+        {/* Section 2: Public Price Feed, Price-History Chart & Dataset Export */}
+        <section id="ledger" className="scroll-mt-20 space-y-4">
+          <div>
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
+              Public Price Feed &amp; Surge Tracker
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
+              Search submitted grocery prices, track item surges across stores, and generate shareable 1080×1350 PNG Expose Cards.
+            </p>
+          </div>
+
           <PriceFeedTab
             submissions={submissions}
             onOpenExposeCard={setExposePayload}
             onResetDemo={handleResetDemo}
             onClearLocal={handleClearLocal}
           />
-        )}
+        </section>
       </main>
 
       {/* Shareable 1080x1350 Expose Card Modal */}

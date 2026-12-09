@@ -128,7 +128,7 @@ export function PriceFeedTab({
 
       {/* Main Desktop 2-Column Split: Chart + Feed */}
       <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <div className="space-y-4 lg:col-span-5">
+        <div id="price-history-chart" className="scroll-mt-20 space-y-4 lg:col-span-5">
           <PriceHistoryChart
             submissions={submissions}
             selectedItemKey={chartItemKey}
@@ -259,6 +259,9 @@ export function PriceFeedTab({
                         onClick={() => {
                           setChartItemKey(normalizeItemKey(item.name));
                           setChartStoreFilter(submission.storeChain);
+                          document
+                            .getElementById('price-history-chart')
+                            ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                         }}
                         className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-slate-950"
                       >
