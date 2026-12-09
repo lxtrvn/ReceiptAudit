@@ -2,6 +2,8 @@ import type { ReceiptSubmission, SupabaseConfig } from '../types';
 
 const SUBMISSIONS_KEY = 'pricewatch_submissions_v1';
 const SEEDED_FLAG_KEY = 'pricewatch_seeded_v1';
+const SEEDED_VERSION_KEY = 'pricewatch_demo_seed_version';
+const CURRENT_DEMO_SEED_VERSION = '2';
 const SUPABASE_CONFIG_KEY = 'pricewatch_supabase_config_v1';
 const OUTBOX_KEY = 'pricewatch_sync_outbox_v1';
 const LAST_SYNC_KEY = 'pricewatch_last_sync_v1';
@@ -103,6 +105,256 @@ const DEMO_SUBMISSIONS: ReceiptSubmission[] = [
       },
     ],
   },
+  {
+    id: 'demo-5',
+    createdAt: '2026-10-18T10:30:00.000Z',
+    purchasedAt: '2026-10-18T10:25',
+    storeChain: 'Walmart',
+    cityState: 'Austin, TX',
+    captureType: 'receipt',
+    source: 'local',
+    items: [
+      {
+        id: 'demo-5-a',
+        name: 'ORGANIC WHOLE MILK 1 GAL',
+        upc: '001111041660',
+        chargedPrice: 5.98,
+        shelfMismatch: false,
+      },
+      {
+        id: 'demo-5-b',
+        name: 'GROUND BEEF 80/20 1LB',
+        upc: '007874211450',
+        chargedPrice: 4.86,
+        shelfMismatch: false,
+      },
+      {
+        id: 'demo-5-c',
+        name: 'GREEK PLAIN YOGURT 32OZ',
+        upc: '007874208120',
+        chargedPrice: 3.74,
+        shelfMismatch: true,
+        shelfPrice: 3.12,
+      },
+    ],
+  },
+  {
+    id: 'demo-6',
+    createdAt: '2026-10-27T17:18:00.000Z',
+    purchasedAt: '2026-10-27T17:15',
+    storeChain: 'ALDI',
+    cityState: 'Columbus, OH',
+    captureType: 'receipt',
+    source: 'local',
+    items: [
+      {
+        id: 'demo-6-a',
+        name: 'LARGE BROWN EGGS 12CT',
+        upc: '001111060903',
+        chargedPrice: 3.89,
+        shelfMismatch: false,
+      },
+      {
+        id: 'demo-6-b',
+        name: 'GREEK PLAIN YOGURT 32OZ',
+        upc: '007874208120',
+        chargedPrice: 3.49,
+        shelfMismatch: false,
+      },
+      {
+        id: 'demo-6-c',
+        name: 'GROUND BEEF 80/20 1LB',
+        upc: '007874211450',
+        chargedPrice: 4.69,
+        shelfMismatch: false,
+      },
+    ],
+  },
+  {
+    id: 'demo-7',
+    createdAt: '2026-11-04T13:50:00.000Z',
+    purchasedAt: '2026-11-04T13:45',
+    storeChain: 'Target',
+    cityState: 'Minneapolis, MN',
+    captureType: 'esl',
+    source: 'local',
+    items: [
+      {
+        id: 'demo-7-a',
+        name: 'ORANGE JUICE NO PULP 52OZ',
+        upc: '004850000175',
+        chargedPrice: 4.79,
+        shelfMismatch: true,
+        shelfPrice: 3.99,
+      },
+      {
+        id: 'demo-7-b',
+        name: 'EXTRA VIRGIN OLIVE OIL 500ML',
+        upc: '004178900210',
+        chargedPrice: 10.49,
+        shelfMismatch: false,
+      },
+    ],
+  },
+  {
+    id: 'demo-8',
+    createdAt: '2026-11-16T19:08:00.000Z',
+    purchasedAt: '2026-11-16T19:04',
+    storeChain: 'H-E-B',
+    cityState: 'San Antonio, TX',
+    captureType: 'receipt',
+    source: 'local',
+    items: [
+      {
+        id: 'demo-8-a',
+        name: 'HASS AVOCADOS BAG 4CT',
+        upc: '004122065810',
+        chargedPrice: 4.28,
+        shelfMismatch: false,
+      },
+      {
+        id: 'demo-8-b',
+        name: 'GROUND BEEF 80/20 1LB',
+        upc: '007874211450',
+        chargedPrice: 5.49,
+        shelfMismatch: true,
+        shelfPrice: 4.79,
+      },
+      {
+        id: 'demo-8-c',
+        name: 'ORANGE JUICE NO PULP 52OZ',
+        upc: '004850000175',
+        chargedPrice: 4.98,
+        shelfMismatch: false,
+      },
+    ],
+  },
+  {
+    id: 'demo-9',
+    createdAt: '2026-11-24T12:12:00.000Z',
+    purchasedAt: '2026-11-24T12:10',
+    storeChain: "Trader Joe's",
+    cityState: 'Seattle, WA',
+    captureType: 'receipt',
+    source: 'local',
+    items: [
+      {
+        id: 'demo-9-a',
+        name: 'SOURDOUGH ARTISAN LOAF',
+        upc: '000041928311',
+        chargedPrice: 4.49,
+        shelfMismatch: false,
+      },
+      {
+        id: 'demo-9-b',
+        name: 'GREEK PLAIN YOGURT 32OZ',
+        upc: '007874208120',
+        chargedPrice: 4.29,
+        shelfMismatch: false,
+      },
+      {
+        id: 'demo-9-c',
+        name: 'LARGE BROWN EGGS 12CT',
+        upc: '001111060903',
+        chargedPrice: 4.79,
+        shelfMismatch: false,
+      },
+    ],
+  },
+  {
+    id: 'demo-10',
+    createdAt: '2026-11-29T15:42:00.000Z',
+    purchasedAt: '2026-11-29T15:38',
+    storeChain: 'Publix',
+    cityState: 'Tampa, FL',
+    captureType: 'esl',
+    source: 'local',
+    items: [
+      {
+        id: 'demo-10-a',
+        name: 'ORANGE JUICE NO PULP 52OZ',
+        upc: '004850000175',
+        chargedPrice: 5.69,
+        shelfMismatch: true,
+        shelfPrice: 4.49,
+      },
+      {
+        id: 'demo-10-b',
+        name: 'SOURDOUGH ARTISAN LOAF',
+        upc: '000041928311',
+        chargedPrice: 5.49,
+        shelfMismatch: true,
+        shelfPrice: 4.79,
+      },
+    ],
+  },
+  {
+    id: 'demo-11',
+    createdAt: '2026-12-04T11:20:00.000Z',
+    purchasedAt: '2026-12-04T11:16',
+    storeChain: 'Whole Foods Market',
+    cityState: 'Portland, OR',
+    captureType: 'receipt',
+    source: 'local',
+    items: [
+      {
+        id: 'demo-11-a',
+        name: 'EXTRA VIRGIN OLIVE OIL 500ML',
+        upc: '004178900210',
+        chargedPrice: 12.99,
+        shelfMismatch: true,
+        shelfPrice: 10.99,
+      },
+      {
+        id: 'demo-11-b',
+        name: 'SOURDOUGH ARTISAN LOAF',
+        upc: '000041928311',
+        chargedPrice: 5.99,
+        shelfMismatch: false,
+      },
+      {
+        id: 'demo-11-c',
+        name: 'ORGANIC WHOLE MILK 1 GAL',
+        upc: '001111041660',
+        chargedPrice: 7.49,
+        shelfMismatch: false,
+      },
+    ],
+  },
+  {
+    id: 'demo-12',
+    createdAt: '2026-12-07T18:35:00.000Z',
+    purchasedAt: '2026-12-07T18:31',
+    storeChain: 'Walmart',
+    cityState: 'Austin, TX',
+    captureType: 'receipt',
+    source: 'local',
+    items: [
+      {
+        id: 'demo-12-a',
+        name: 'GROUND BEEF 80/20 1LB',
+        upc: '007874211450',
+        chargedPrice: 5.94,
+        shelfMismatch: true,
+        shelfPrice: 4.98,
+      },
+      {
+        id: 'demo-12-b',
+        name: 'LARGE BROWN EGGS 12CT',
+        upc: '001111060903',
+        chargedPrice: 5.48,
+        shelfMismatch: true,
+        shelfPrice: 4.64,
+      },
+      {
+        id: 'demo-12-c',
+        name: 'HASS AVOCADOS BAG 4CT',
+        upc: '004122065810',
+        chargedPrice: 4.96,
+        shelfMismatch: false,
+      },
+    ],
+  },
 ];
 
 function getEnvSupabaseDefaults(): { url: string; anonKey: string } {
@@ -200,14 +452,29 @@ function recordLastSyncedNow(): string {
 export function loadLocalSubmissions(): ReceiptSubmission[] {
   try {
     const seeded = localStorage.getItem(SEEDED_FLAG_KEY);
+    const seedVersion = localStorage.getItem(SEEDED_VERSION_KEY);
     const raw = localStorage.getItem(SUBMISSIONS_KEY);
+
     if (!seeded && !raw) {
-      localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(DEMO_SUBMISSIONS));
+      const initial = sortByNewest(DEMO_SUBMISSIONS);
+      localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(initial));
       localStorage.setItem(SEEDED_FLAG_KEY, '1');
-      return DEMO_SUBMISSIONS;
+      localStorage.setItem(SEEDED_VERSION_KEY, CURRENT_DEMO_SEED_VERSION);
+      return initial;
     }
     if (!raw) return [];
-    return JSON.parse(raw) as ReceiptSubmission[];
+
+    const existing = JSON.parse(raw) as ReceiptSubmission[];
+    if (seedVersion !== CURRENT_DEMO_SEED_VERSION && existing.length > 0) {
+      const existingIds = new Set(existing.map((s) => s.id));
+      const newDemos = DEMO_SUBMISSIONS.filter((d) => !existingIds.has(d.id));
+      const merged = [...existing, ...newDemos];
+      localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(merged));
+      localStorage.setItem(SEEDED_VERSION_KEY, CURRENT_DEMO_SEED_VERSION);
+      return merged;
+    }
+
+    return existing;
   } catch {
     return [];
   }
@@ -216,6 +483,7 @@ export function loadLocalSubmissions(): ReceiptSubmission[] {
 export function saveLocalSubmissions(list: ReceiptSubmission[]): void {
   localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(list));
   localStorage.setItem(SEEDED_FLAG_KEY, '1');
+  localStorage.setItem(SEEDED_VERSION_KEY, CURRENT_DEMO_SEED_VERSION);
 }
 
 function cleanSupabaseUrl(url: string): string {
@@ -524,15 +792,18 @@ export async function saveSubmission(
 }
 
 export function resetDemoData(): ReceiptSubmission[] {
-  localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(DEMO_SUBMISSIONS));
+  const sorted = sortByNewest(DEMO_SUBMISSIONS);
+  localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(sorted));
   localStorage.setItem(SEEDED_FLAG_KEY, '1');
+  localStorage.setItem(SEEDED_VERSION_KEY, CURRENT_DEMO_SEED_VERSION);
   savePendingOutboxIds([]);
-  return DEMO_SUBMISSIONS;
+  return sorted;
 }
 
 export function clearLocalSubmissions(): void {
   localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify([]));
   localStorage.setItem(SEEDED_FLAG_KEY, '1');
+  localStorage.setItem(SEEDED_VERSION_KEY, CURRENT_DEMO_SEED_VERSION);
   savePendingOutboxIds([]);
 }
 
