@@ -39,6 +39,7 @@ import { PrivacyCropCanvas } from './PrivacyCropCanvas';
 interface Props {
   onSubmitReceipt: (submission: ReceiptSubmission) => Promise<{
     saved: ReceiptSubmission;
+    queued?: boolean;
     remoteError?: string;
   }>;
   onOpenExposeCard: (payload: ExposeCardPayload) => void;
@@ -241,9 +242,11 @@ export function LogReceiptTab({ onSubmitReceipt, onOpenExposeCard }: Props) {
       const res = await onSubmitReceipt(submission);
       setLastSubmitted(res.saved);
       setFormMessage(
-        res.remoteError
-          ? `Saved locally (Supabase sync error: ${res.remoteError})`
-          : 'Submission saved to ledger. Select an item below to export a 1080×1350 Expose Card PNG.'
+        res.queued
+          ? `Saved locally and queued for sync (${res.remoteError || 'awaiting connection'}).`
+          : res.remoteError
+            ? `Saved locally (Supabase sync notice: ${res.remoteError})`
+            : 'Submission saved to ledger. Select an item below to export a 1080×1350 Expose Card PNG.'
       );
     } finally {
       setSubmitting(false);

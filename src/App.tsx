@@ -1,37 +1,63 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Download } from 'lucide-react';
 import {
   clearLocalSubmissions,
   fetchSubmissions,
+  loadLastSyncedAt,
+  loadPendingOutboxIds,
   loadSupabaseConfig,
   resetDemoData,
   saveSubmission,
   saveSupabaseConfig,
 } from './lib/storage';
 import { exportSubmissionsAsCsv } from './lib/exportData';
+import { useOnlineStatus } from './hooks/useOnlineStatus';
 import type { ExposeCardPayload, ReceiptSubmission, SupabaseConfig } from './types';
 import { SupabaseConfigBar } from './components/SupabaseConfigBar';
 import { LogReceiptTab } from './components/LogReceiptTab';
 import { PriceFeedTab } from './components/PriceFeedTab';
 import { ExposeCardModal } from './components/ExposeCardModal';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 export default function App() {
   const [supabaseConfig, setSupabaseConfig] = useState<SupabaseConfig>(() =>
     loadSupabaseConfig()
   );
   const [submissions, setSubmissions] = useState<ReceiptSubmission[]>([]);
+  const [pendingCount, setPendingCount] = useState<number>(() => loadPendingOutboxIds().length);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(() => loadLastSyncedAt());
+  const [syncing, setSyncing] = useState(false);
   const [remoteError, setRemoteError] = useState<string | undefined>();
   const [exposePayload, setExposePayload] = useState<ExposeCardPayload | null>(null);
 
+  const isOnline = useOnlineStatus();
+  const prevOnlineRef = useRef(isOnline);
+
   const refreshFeed = useCallback(async (cfg: SupabaseConfig) => {
-    const res = await fetchSubmissions(cfg);
-    setSubmissions(res.submissions);
-    setRemoteError(res.remoteError);
+    setSyncing(true);
+    try {
+      const res = await fetchSubmissions(cfg);
+      setSubmissions(res.submissions);
+      setPendingCount(res.pendingCount);
+      setLastSyncedAt(res.lastSyncedAt);
+      setRemoteError(res.remoteError);
+    } finally {
+      setSyncing(false);
+    }
   }, []);
 
   useEffect(() => {
     void refreshFeed(supabaseConfig);
   }, [supabaseConfig, refreshFeed]);
+
+  // Automatically flush outbox and refresh when network connectivity returns
+  useEffect(() => {
+    const becameOnline = !prevOnlineRef.current && isOnline;
+    prevOnlineRef.current = isOnline;
+    if (becameOnline && supabaseConfig.enabled) {
+      void refreshFeed(supabaseConfig);
+    }
+  }, [isOnline, supabaseConfig, refreshFeed]);
 
   const handleConfigChange = (next: SupabaseConfig) => {
     saveSupabaseConfig(next);
@@ -41,6 +67,8 @@ export default function App() {
   const handleSubmitReceipt = async (submission: ReceiptSubmission) => {
     const res = await saveSubmission(submission, supabaseConfig);
     setRemoteError(res.remoteError);
+    setPendingCount(res.pendingCount);
+    setLastSyncedAt(loadLastSyncedAt());
     setSubmissions((prev) => [res.saved, ...prev]);
     return res;
   };
@@ -48,19 +76,25 @@ export default function App() {
   const handleResetDemo = () => {
     const seeded = resetDemoData();
     setSubmissions(seeded);
+    setPendingCount(0);
   };
 
   const handleClearLocal = () => {
     clearLocalSubmissions();
     setSubmissions([]);
+    setPendingCount(0);
   };
 
   return (
     <div className="min-h-screen bg-[#f4f7f6] text-[#0f2420] selection:bg-teal-100 selection:text-teal-950">
-      {/* Top Optional Supabase Configuration Panel */}
+      {/* Top Optional Supabase Configuration & PWA Install Utility Bar */}
       <SupabaseConfigBar
         config={supabaseConfig}
         onChange={handleConfigChange}
+        pendingCount={pendingCount}
+        syncing={syncing}
+        lastSyncedAt={lastSyncedAt}
+        onSyncNow={() => void refreshFeed(supabaseConfig)}
         remoteError={remoteError}
       />
 
@@ -160,6 +194,9 @@ export default function App() {
           onClose={() => setExposePayload(null)}
         />
       )}
+
+      {/* Offline Status & Queued Outbox Indicator */}
+      <OfflineIndicator pendingCount={pendingCount} />
     </div>
   );
 }

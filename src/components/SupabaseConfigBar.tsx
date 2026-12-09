@@ -1,11 +1,16 @@
-import { useState } from 'react';
-import { Database, ChevronDown, ChevronUp, Copy, PlugZap } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Database, ChevronDown, ChevronUp, Copy, PlugZap, RefreshCw } from 'lucide-react';
 import { testSupabaseConnection } from '../lib/storage';
 import type { SupabaseConfig } from '../types';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface Props {
   config: SupabaseConfig;
   onChange: (next: SupabaseConfig) => void;
+  pendingCount: number;
+  syncing: boolean;
+  lastSyncedAt: string | null;
+  onSyncNow: () => void;
   remoteError?: string;
 }
 
@@ -21,15 +26,29 @@ const SUPABASE_SQL = `create table if not exists receipt_submissions (
 );
 alter table receipt_submissions enable row level security;
 create policy "Public read" on receipt_submissions for select using (true);
-create policy "Public insert" on receipt_submissions for insert with check (true);`;
+create policy "Public insert" on receipt_submissions for insert with check (true);
+create policy "Public update" on receipt_submissions for update using (true) with check (true);`;
 
-export function SupabaseConfigBar({ config, onChange, remoteError }: Props) {
+export function SupabaseConfigBar({
+  config,
+  onChange,
+  pendingCount,
+  syncing,
+  lastSyncedAt,
+  onSyncNow,
+  remoteError,
+}: Props) {
   const [open, setOpen] = useState(false);
   const [url, setUrl] = useState(config.url);
   const [anonKey, setAnonKey] = useState(config.anonKey);
   const [copiedSql, setCopiedSql] = useState(false);
   const [testState, setTestState] = useState<{ ok: boolean; message: string } | null>(null);
   const [testing, setTesting] = useState(false);
+
+  useEffect(() => {
+    setUrl(config.url);
+    setAnonKey(config.anonKey);
+  }, [config.url, config.anonKey]);
 
   const handleSave = (enabled: boolean) => {
     setTestState(null);
@@ -55,30 +74,57 @@ export function SupabaseConfigBar({ config, onChange, remoteError }: Props) {
     setTimeout(() => setCopiedSql(false), 2000);
   };
 
+  const formattedLastSync = lastSyncedAt
+    ? new Date(lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    : null;
+
   return (
     <div className="border-b border-teal-950/10 bg-[#eef5f3]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2">
         <div className="flex min-w-0 items-center gap-2 text-xs text-slate-700">
           <Database className="h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" />
           <span className="truncate font-medium">
-            {config.enabled ? 'Storage: Supabase Remote Sync' : 'Storage: Browser localStorage (Offline Ready)'}
+            {config.enabled ? 'Storage: Supabase Sync' : 'Storage: Local Browser Ledger'}
+            {pendingCount > 0 ? ` · ${pendingCount} queued` : ''}
+            {config.enabled && formattedLastSync && pendingCount === 0
+              ? ` · Synced ${formattedLastSync}`
+              : ''}
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border border-teal-900/15 bg-white px-3 py-1.5 text-xs font-semibold text-teal-950 whitespace-nowrap transition-colors hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-teal-700"
-        >
-          <span>{open ? 'Close Sync Settings' : 'Supabase Sync'}</span>
-          {open ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          <PWAInstallButton />
+
+          {config.enabled && (
+            <button
+              type="button"
+              onClick={onSyncNow}
+              disabled={syncing}
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border border-teal-900/15 bg-white px-2.5 py-1.5 text-xs font-semibold text-teal-950 whitespace-nowrap transition-colors hover:bg-teal-50 disabled:opacity-50"
+            >
+              <RefreshCw
+                className={`h-3.5 w-3.5 text-teal-700 ${syncing ? 'animate-spin' : ''}`}
+                aria-hidden="true"
+              />
+              <span>{syncing ? 'Syncing…' : pendingCount > 0 ? `Sync (${pendingCount})` : 'Sync'}</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border border-teal-900/15 bg-white px-3 py-1.5 text-xs font-semibold text-teal-950 whitespace-nowrap transition-colors hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-teal-700"
+          >
+            <span>{open ? 'Close Sync' : 'Sync Settings'}</span>
+            {open ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+          </button>
+        </div>
       </div>
 
       {remoteError && (
         <div className="mx-auto max-w-6xl px-4 pb-2">
-          <p className="rounded-lg border border-rose-300 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800">
-            Remote sync fallback active (saved locally): {remoteError}
+          <p className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900">
+            Local-first outbox active ({pendingCount} queued): {remoteError}
           </p>
         </div>
       )}
@@ -87,8 +133,8 @@ export function SupabaseConfigBar({ config, onChange, remoteError }: Props) {
         <div className="border-t border-teal-950/10 bg-white px-4 py-4">
           <div className="mx-auto max-w-6xl space-y-3">
             <p className="text-xs leading-relaxed text-slate-600">
-              Runs locally in <code className="font-mono font-semibold text-teal-900">localStorage</code> by default with zero backend required.
-              To sync crowdsourced reports to your own Supabase database, paste your Project URL and public Anon Key below.
+              Runs offline-first in <code className="font-mono font-semibold text-teal-900">localStorage</code> by default.
+              When Supabase Sync is enabled, new reports are committed locally first and queued for idempotent upsert so nothing is lost in low-signal store aisles.
             </p>
 
             <div className="grid gap-3 sm:grid-cols-2">

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="pw-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b241f" />
+      <stop offset="100%" stop-color="#0f766e" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#pw-bg)" />
+  <!-- Receipt body -->
+  <path
+    d="M148 112c0-13.255 10.745-24 24-24h168c13.255 0 24 10.745 24 24v284l-24-18-24 18-24-18-24 18-24-18-24 18-24-18-24 18V112z"
+    fill="#f4f7f6"
+  />
+  <!-- Receipt lines -->
+  <rect x="184" y="136" width="112" height="18" rx="9" fill="#0f2420" />
+  <rect x="184" y="178" width="144" height="14" rx="7" fill="#94a3b8" />
+  <rect x="184" y="212" width="102" height="14" rx="7" fill="#94a3b8" />
+  <!-- Mismatch alert stripe -->
+  <rect x="184" y="256" width="144" height="44" rx="10" fill="#dc2626" />
+  <rect x="200" y="271" width="76" height="14" rx="7" fill="#ffffff" />
+  <circle cx="304" cy="278" r="9" fill="#ffffff" />
+</svg>
